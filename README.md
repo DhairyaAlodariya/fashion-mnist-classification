@@ -1,43 +1,86 @@
-![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange)
+# Fashion MNIST Image Classification
 
-#  Fashion MNIST Image Classification
-A beginner-friendly image classification project using **Deep Learning** with the **Fashion MNIST** dataset. Built and trained using **TensorFlow** in **Google Colab**.
+> A TensorFlow/Keras deep-learning notebook that trains a dense neural network to classify Fashion MNIST images into 10 clothing categories.
 
----
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Google Colab](https://img.shields.io/badge/Run%20in-Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/)
 
-##  Dataset
-- **Fashion MNIST** contains 70,000 grayscale images (28x28 pixels)
-- Split into:
-  - 60,000 training images
-  - 10,000 testing images
-- Each image represents one of 10 fashion categories:
-  `['T-shirt/top', 'Trouser', 'Pullover', 'Dress', 'Coat',
-    'Sandal', 'Shirt', 'Sneaker', 'Bag', 'Ankle boot']`
+## Overview
 
----
+Fashion MNIST is a benchmark dataset of 70,000 28×28 grayscale images. This notebook covers loading and normalizing data, training a fully connected classifier, evaluating it on held-out data, and visualizing predictions.
 
-##  Model Architecture
-- **Input Layer**: 28x28 image (flattened)
-- **Dense Layer 1**: 128 neurons, ReLU
-- **Dense Layer 2**: 64 neurons, ReLU
-- **Output Layer**: 10 neurons, Softmax
+## Dataset
 
----
+| Split | Images |
+| --- | ---: |
+| Training | 60,000 |
+| Test | 10,000 |
+| Image size | 28 × 28 grayscale |
+| Classes | 10 |
 
-##  Run
-1. Open the `.ipynb` notebook in **Google Colab**
-2. Run each cell step by step
-3. The model will:
-   - Load data
-   - Train on Fashion MNIST
-   - Evaluate on test data
-   - Display sample predictions with images
+Classes: `T-shirt/top`, `Trouser`, `Pullover`, `Dress`, `Coat`, `Sandal`, `Shirt`, `Sneaker`, `Bag`, and `Ankle boot`.
 
----
+## Model Architecture
 
-##  Output Example
+```text
+28 × 28 image
+   ↓
+Flatten
+   ↓
+Dense (128, ReLU)
+   ↓
+Dense (64, ReLU)
+   ↓
+Dense (10, Softmax)
+```
 
-<img width="1317" height="815" alt="Screenshot 2025-07-11 113244" src="https://github.com/user-attachments/assets/8acd94ca-e50f-44d0-9c0d-a5a3d0912395" />
+## Repository Structure
 
+```text
+fashion-mnist-classification/
+├── Fashion_MNIST_Image_Classification.ipynb  # Training and evaluation notebook
+├── Sample_example.png                        # Prediction output preview
+└── README.md
+```
 
+## Run the Notebook
+
+### Google Colab
+
+1. Open `Fashion_MNIST_Image_Classification.ipynb` in Google Colab.
+2. Run the setup cell to install the required libraries.
+3. Run the remaining cells in order to train and evaluate the model.
+
+### Local Jupyter Environment
+
+```bash
+git clone https://github.com/DhairyaAlodariya/fashion-mnist-classification.git
+cd fashion-mnist-classification
+
+python -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+pip install tensorflow matplotlib numpy scikit-learn jupyter
+jupyter notebook Fashion_MNIST_Image_Classification.ipynb
+```
+
+## Learning Outcomes
+
+- Preparing image data for a neural network.
+- Building and compiling a Keras `Sequential` model.
+- Training and evaluating a multi-class classifier.
+- Interpreting model predictions with labelled examples.
+
+## Sample Output
+
+![Fashion MNIST prediction example](Sample_example.png)
+
+## License
+
+This project is intended for educational and portfolio use.
